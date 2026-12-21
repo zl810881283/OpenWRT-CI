@@ -12,5 +12,13 @@ FIX() {
 	local GUARD=$2
 	shift 2
 
-	[ -d "$GUARD" ] || return 0
+	[ -d "$GUARD" ] || [ -f "$GUARD" ] || return 0
+
+	echo " "
+	if "$@"; then
+		echo "$NAME has been fixed!"
+	else
+		echo "$NAME fix failed; continuing!"
+	fi
 }
+
